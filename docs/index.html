@@ -7894,7 +7894,14 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="1.2.-Learning-Objectives-">1.2. Learning Objectives <a class="anchor" id="1.2"></a><a class="anchor-link" href="#1.2.-Learning-Objectives-">¶</a></h2>
+<h2 id="1.2.-Learning-Objectives-">1.2. Learning Objectives <a class="anchor" id="1.2"></a><a class="anchor-link" href="#1.2.-Learning-Objectives-">¶</a></h2><ol>
+<li><p><strong>Understand the architecture and fundamental components of a typical serverless computer vision and generative AI application independently of AWS.</strong> Develop a conceptual understanding of the major components that constitute such an application, including frontend interfaces, API endpoints, serverless compute functions, object storage, image-processing services, computer vision models, foundation models, and response generation. Understand the purpose of each component and how these components collectively enable an application to extract information from visual inputs and generate contextual recommendations.</p>
+</li>
+<li><p><strong>Explain how the individual components of a serverless computer vision and generative AI application operate and interact with one another.</strong> Trace the complete flow of information through the application, from frontend image submission and API communication through image validation, cloud storage, object detection, information extraction, prompt construction, foundation-model inference, and response delivery. Understand the interfaces and dependencies between components and how information is transformed as it moves through each stage of the architecture.</p>
+</li>
+<li><p><strong>Understand how the components of a conventional serverless computer vision and generative AI architecture are implemented and integrated within the AWS ecosystem.</strong> Map the conceptual components to their corresponding AWS services, including AWS Amplify, Amazon API Gateway, AWS Lambda, Amazon S3, Amazon Rekognition, and Amazon Bedrock. Identify the configuration requirements, service permissions, API integrations, and implementation steps involved in connecting these services, thereby understanding how AWS facilitates the development and deployment of an end-to-end serverless AI application.</p>
+</li>
+</ol>
 </div>
 </div>
 </div>
@@ -7927,7 +7934,37 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="1.4.1.-Accessing-the-AWS-Management-Console-">1.4.1. Accessing the AWS Management Console <a class="anchor" id="1.4.1"></a><a class="anchor-link" href="#1.4.1.-Accessing-the-AWS-Management-Console-">¶</a></h3>
+<h3 id="1.4.1.-Accessing-the-AWS-Management-Console-">1.4.1. Accessing the AWS Management Console <a class="anchor" id="1.4.1"></a><a class="anchor-link" href="#1.4.1.-Accessing-the-AWS-Management-Console-">¶</a></h3><p>Access the AWS Management Console through the Whizlabs-provided sandbox environment using the temporary IAM credentials supplied by the lab. Configure the AWS Region to US East (N. Virginia) – us-east-1, ensuring that subsequent resource creation and service configurations are performed within the designated environment. The AWS account identifier and credentials should remain consistent with those provided by Whizlabs to maintain access to the provisioned sandbox resources.</p>
+<table style="width: 90%;">
+<thead>
+<tr>
+<th style="width: 10%;">Configuration</th>
+<th style="width: 20%;">Selection</th>
+<th style="width: 20%;">Alternative</th>
+<th style="width: 40%;">Implication</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AWS Account</td>
+<td>Whizlabs Sandbox</td>
+<td>Personal AWS account</td>
+<td>The sandbox provides a controlled environment for experimentation. A personal account offers greater flexibility but requires independent cost and resource management.</td>
+</tr>
+<tr>
+<td>Authentication</td>
+<td>IAM user</td>
+<td>IAM identity center, Root user</td>
+<td>IAM users and federated identities provide controlled access to AWS resources. Root access should be avoided for routine operations.</td>
+</tr>
+<tr>
+<td>AWS Region</td>
+<td>US East (N. Virginia)</td>
+<td>Other AWS regions</td>
+<td>Region selection affects service availability, model availability, latency, data residency, and potentially pricing. Resources and integrations may also have regional compatibility requirements.</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 </div>
