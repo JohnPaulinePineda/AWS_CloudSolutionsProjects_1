@@ -7815,7 +7815,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <hr/>
-<h3><a href="https://github.com/JohnPaulinePineda"><strong>John Pauline Pineda</strong></a> <br/> <br/> <em>January 2, 2027</em></h3>
+<h3><a href="https://github.com/JohnPaulinePineda"><strong>John Pauline Pineda</strong></a> <br/> <br/> <em>January 4, 2027</em></h3>
 <hr/>
 </div>
 </div>
@@ -7869,7 +7869,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="1.1.-Project-Overview-">1.1. Project Overview <a class="anchor" id="1.1"></a><a class="anchor-link" href="#1.1.-Project-Overview-">¶</a></h2><p>This project implements a <strong>Serverless Computer Vision and Generative AI Pipeline</strong> using <strong>Amazon Web Services (AWS)</strong> to analyze images of real-world queues and generate intelligent queue-management recommendations based on the number of people detected and the user's available time. The application aims to help individuals estimate how many people in a queue can realistically be attended within a specified period, considering the average service time required per person. The implementation walkthrough is executed within the <strong>Whizlabs AWS Sandbox Environment</strong>, which provides a controlled environment for hands-on experimentation with AWS services and configurations without immediately incurring resource costs in a personal AWS account. The implementation follows a serverless architecture, where the frontend application is deployed using <strong>AWS Amplify</strong> and communicates with backend services through <strong>Amazon API Gateway</strong>. Users upload queue images and provide the average service time per person and their available waiting time. These inputs are transmitted through an HTTP POST request to an API Gateway endpoint, which triggers an <strong>AWS Lambda</strong> function responsible for coordinating the backend processing workflow. Within the Lambda function, the uploaded image is decoded from its Base64 representation, validated, and stored in <strong>Amazon Simple Storage Service (Amazon S3)</strong>. The function subsequently invokes <strong>Amazon Rekognition</strong> to perform computer vision analysis using its <strong>DetectLabels API</strong>, identifying people within the uploaded image and estimating the queue size from the detected person instances. The resulting people count is combined with the user-provided time parameters to construct a contextual prompt for <strong>Amazon Bedrock</strong>, which invokes the <strong>Amazon Nova Lite</strong> foundation model to generate a concise, human-readable queue advisory. The generated recommendation is returned to the frontend as a JSON response containing the detected people count, time parameters, AI-generated advisory, and corresponding S3 object path. The project therefore demonstrates how computer vision and generative AI can complement one another within a serverless application: Amazon Rekognition extracts quantitative information from visual inputs, while Amazon Bedrock transforms this information into contextual recommendations through prompt engineering and foundation-model inference. Through the integration of AWS Amplify, API Gateway, Lambda, S3, Rekognition, and Bedrock, this project provides practical exposure to frontend deployment, API integration, serverless computing, image processing, cloud storage, computer vision inference, and generative AI application development. All implementation steps and relevant references are consolidated in a <a href="#Summary" style="color: red; font-weight: bold;">Summary</a> to provide a reproducible record of the project and a practical reference for future AI-powered applications that combine visual intelligence with natural-language reasoning.</p>
+<h2 id="1.1.-Project-Overview-">1.1. Project Overview <a class="anchor" id="1.1"></a><a class="anchor-link" href="#1.1.-Project-Overview-">¶</a></h2><p>This project implements a <strong>Serverless Computer Vision and Generative AI Pipeline</strong> using <strong>Amazon Web Services (AWS)</strong> to analyze images of real-world queues and generate intelligent queue-management recommendations based on the number of people detected and the user's available time. The application aims to help individuals estimate how many people in a queue can realistically be attended within a specified period, considering the average service time required per person. The implementation walkthrough is a deep-dive analysis of a <a href="https://www.whizlabs.com/labs/queue-length-detection-system-using-rekognition-and-amazon-bedrock/"><strong>Whizlabs Guided Lab</strong></a> and is executed within the <strong>Whizlabs AWS Sandbox Environment</strong>, which provides a controlled environment for hands-on experimentation with AWS services and configurations without immediately incurring resource costs in a personal AWS account. The implementation follows a serverless architecture, where the frontend application is deployed using <strong>AWS Amplify</strong> and communicates with backend services through <strong>Amazon API Gateway</strong>. Users upload queue images and provide the average service time per person and their available waiting time. These inputs are transmitted through an HTTP POST request to an API Gateway endpoint, which triggers an <strong>AWS Lambda</strong> function responsible for coordinating the backend processing workflow. Within the Lambda function, the uploaded image is decoded from its Base64 representation, validated, and stored in <strong>Amazon Simple Storage Service (Amazon S3)</strong>. The function subsequently invokes <strong>Amazon Rekognition</strong> to perform computer vision analysis using its <strong>DetectLabels API</strong>, identifying people within the uploaded image and estimating the queue size from the detected person instances. The resulting people count is combined with the user-provided time parameters to construct a contextual prompt for <strong>Amazon Bedrock</strong>, which invokes the <strong>Amazon Nova Lite</strong> foundation model to generate a concise, human-readable queue advisory. The generated recommendation is returned to the frontend as a JSON response containing the detected people count, time parameters, AI-generated advisory, and corresponding S3 object path. The project therefore demonstrates how computer vision and generative AI can complement one another within a serverless application: Amazon Rekognition extracts quantitative information from visual inputs, while Amazon Bedrock transforms this information into contextual recommendations through prompt engineering and foundation-model inference. Through the integration of AWS Amplify, API Gateway, Lambda, S3, Rekognition, and Bedrock, this project provides practical exposure to frontend deployment, API integration, serverless computing, image processing, cloud storage, computer vision inference, and generative AI application development. All implementation steps and relevant references are consolidated in a <a href="#Summary" style="color: red; font-weight: bold;">Summary</a> to provide a reproducible record of the project and a practical reference for future AI-powered applications that combine visual intelligence with natural-language reasoning.</p>
 <p><a href="https://aws.amazon.com/serverless/"><strong>Serverless Architecture</strong></a> is a cloud computing architecture in which application infrastructure, including compute resources and backend services, is provisioned and managed by a cloud provider rather than maintained directly by the developer. Serverless services typically allocate resources dynamically in response to application requests or events, allowing developers to focus on application functionality without managing dedicated servers. In this project, the serverless architecture is implemented through the integration of AWS Amplify, Amazon API Gateway, AWS Lambda, Amazon S3, Amazon Rekognition, and Amazon Bedrock. Each service performs a specific function within the application workflow, with AWS managing the underlying infrastructure and service availability. This architecture also supports a modular approach to application development, where individual components can be configured and scaled independently according to workload requirements.</p>
 <p><a href="https://aws.amazon.com/amplify/"><strong>AWS Amplify</strong></a> is a collection of AWS tools and services designed to simplify the development, deployment, and hosting of web and mobile applications. It provides a managed environment for deploying frontend applications and connecting them to backend resources through application programming interfaces and other AWS services. In this project, AWS Amplify is used to deploy the preconfigured web application through its drag-and-drop deployment functionality without requiring integration with a Git repository. The deployed frontend provides the user interface for uploading queue images, specifying the average service time per person, and entering the available waiting time. It also facilitates communication with the backend by sending the submitted information to the API Gateway endpoint. AWS Amplify therefore serves as the application hosting and frontend delivery layer of the serverless architecture.</p>
 <p><a href="https://aws.amazon.com/api-gateway/"><strong>Amazon API Gateway</strong></a> is a managed AWS service for creating, publishing, securing, monitoring, and managing APIs that allow applications to communicate with backend resources. It provides an interface through which frontend applications and external clients can submit requests to backend services without directly accessing their underlying infrastructure. In this project, Amazon API Gateway is configured as an HTTP API with a POST route (/analyze-queue) integrated with the AWS Lambda function responsible for processing queue images. When a user submits an image through the frontend application, the API endpoint receives the request and invokes the associated Lambda function. The implementation also configures Cross-Origin Resource Sharing (CORS) to permit the frontend application to communicate with the API from a different origin. API Gateway therefore provides the communication and request-routing layer connecting the frontend application with the backend processing workflow.</p>
@@ -7975,7 +7975,37 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="1.4.2.-Creating-an-Amazon-S3-Bucket-for-Queue-Image-Storage-">1.4.2. Creating an Amazon S3 Bucket for Queue Image Storage <a class="anchor" id="1.4.2"></a><a class="anchor-link" href="#1.4.2.-Creating-an-Amazon-S3-Bucket-for-Queue-Image-Storage-">¶</a></h3>
+<h3 id="1.4.2.-Creating-an-Amazon-S3-Bucket-for-Queue-Image-Storage-">1.4.2. Creating an Amazon S3 Bucket for Queue Image Storage <a class="anchor" id="1.4.2"></a><a class="anchor-link" href="#1.4.2.-Creating-an-Amazon-S3-Bucket-for-Queue-Image-Storage-">¶</a></h3><p>Create an Amazon Simple Storage Service (Amazon S3) bucket to serve as the persistent object storage repository for images uploaded through the queue-analysis application. Assign a globally unique bucket name and disable the default Block Public Access setting as specified in the lab instructions. Retain the remaining default configurations and create the bucket. The resulting storage resource will be used by the AWS Lambda function to store uploaded queue images before or during computer vision processing.</p>
+<table style="width: 90%;">
+<thead>
+<tr>
+<th style="width: 10%;">Configuration</th>
+<th style="width: 20%;">Selection</th>
+<th style="width: 20%;">Alternative</th>
+<th style="width: 40%;">Implication</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bucket Naming</td>
+<td>queue-lab-<random-numbers></random-numbers></td>
+<td>Any other globally unique and valid bucket name</td>
+<td>S3 bucket names must be globally unique. A descriptive prefix makes the bucket's purpose easier to identify, while a random suffix helps avoid naming conflicts.</td>
+</tr>
+<tr>
+<td>Block Public Access</td>
+<td>Uncheck Block all public access and acknowledge the warning</td>
+<td>Keep Block all public access enabled</td>
+<td>Disabling this setting removes the bucket-level safeguards that prevent public access through certain access-control configurations. Keeping it enabled provides stronger protection against unintended public exposure. Disabling it does not, by itself, make the bucket publicly accessible; permissions must still be granted through applicable access-control mechanisms.</td>
+</tr>
+<tr>
+<td>Remaining Bucket Settings</td>
+<td>Retain the default configurations</td>
+<td>Customize the available settings, such as versioning, encryption, object ownership, and other advanced options</td>
+<td>Default settings simplify initial provisioning and reduce configuration complexity. Customization can provide additional capabilities or controls, but may introduce additional administrative requirements. The exact defaults depend on the S3 configuration options presented during bucket creation.</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 </div>
@@ -7986,7 +8016,309 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="1.4.3.-Creating-an-AWS-Lambda-Function-for-Queue-Image-Processing-">1.4.3. Creating an AWS Lambda Function for Queue Image Processing <a class="anchor" id="1.4.3"></a><a class="anchor-link" href="#1.4.3.-Creating-an-AWS-Lambda-Function-for-Queue-Image-Processing-">¶</a></h3>
+<h3 id="1.4.3.-Creating-an-AWS-Lambda-Function-for-Queue-Image-Processing-">1.4.3. Creating an AWS Lambda Function for Queue Image Processing <a class="anchor" id="1.4.3"></a><a class="anchor-link" href="#1.4.3.-Creating-an-AWS-Lambda-Function-for-Queue-Image-Processing-">¶</a></h3><p>Create an AWS Lambda function to serve as the backend processing component of the queue-analysis application. Configure the function with a Python 3.12 runtime and an existing IAM execution role, then implement the application logic using Python and the AWS SDK for Python (Boto3).</p>
+<p>The function coordinates the end-to-end image-processing workflow: it receives the image and user-provided time parameters, decodes and validates the image, stores it in Amazon S3, invokes Amazon Rekognition to detect people, and sends the resulting queue count and time constraints to Amazon Bedrock. The Amazon Nova Lite foundation model generates a concise queue advisory, which the function returns to the frontend as a JSON response.</p>
+<table style="width: 90%;">
+<thead>
+<tr>
+<th style="width: 10%;">Configuration</th>
+<th style="width: 20%;">Selection</th>
+<th style="width: 20%;">Alternative</th>
+<th style="width: 40%;">Implication</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Function Creation Method</td>
+<td>Author from scratch</td>
+<td>Use a blueprint or container image</td>
+<td>Authoring from scratch provides direct control over the function's code and configuration. Blueprints provide predefined templates for common use cases, while container images offer greater control over runtime dependencies and the execution environment.</td>
+</tr>
+<tr>
+<td>Function Name</td>
+<td>queue-length-processing-function</td>
+<td>Any other valid and descriptive function name</td>
+<td>A descriptive name makes the function easier to identify and associate with its queue-processing responsibility. The name is also used when configuring integrations with other AWS services, such as API Gateway.</td>
+</tr>
+<tr>
+<td>Runtime Environment</td>
+<td>Python 3.12</td>
+<td>Other supported Lambda runtimes, such as Node.js, Java, or other Python versions</td>
+<td>Python 3.12 provides the execution environment for the application's Python code and supports the Boto3 SDK used to communicate with AWS services. Other runtimes may be appropriate depending on programming-language requirements, dependencies, and application architecture.</td>
+</tr>
+<tr>
+<td>Execution Role</td>
+<td>Existing IAM role: Lambda_role</td>
+<td>Create a new execution role or select another existing role</td>
+<td>Reusing an existing role simplifies function creation and centralizes its assigned permissions. However, the role must grant the required permissions to write objects to S3, invoke Rekognition's DetectLabels operation, invoke the Bedrock model, and write execution logs to CloudWatch Logs. A dedicated role can provide more precise, function-specific access control.</td>
+</tr>
+<tr>
+<td>AWS SDK</td>
+<td>Boto3</td>
+<td>Other AWS SDKs, such as AWS SDK for JavaScript or Java</td>
+<td>Boto3 provides Python interfaces for interacting with AWS services. It allows the Lambda function to invoke S3, Rekognition, and Bedrock operations directly without manually constructing service API requests.</td>
+</tr>
+<tr>
+<td>S3 Bucket Configuration</td>
+<td>S3_BUCKET_NAME assigned to the previously created queue-image storage bucket</td>
+<td>Hardcode another bucket name or retrieve the bucket name through an environment variable or configuration-management mechanism</td>
+<td>The selected configuration directs uploaded images to the intended S3 bucket. Using an environment variable instead of hardcoding the bucket name improves configuration flexibility and makes the function easier to reuse across environments.</td>
+</tr>
+<tr>
+<td>Image Format Validation</td>
+<td>Validate JPEG and PNG images using file signatures (magic bytes)</td>
+<td>Rely on file extensions, MIME types, or other image-processing libraries</td>
+<td>Checking file signatures provides a basic validation of the actual image format rather than relying solely on user-provided filenames or MIME types. The implementation supports JPEG and PNG images and rejects other formats.</td>
+</tr>
+<tr>
+<td>Image Storage Key</td>
+<td>queue-images/{UUID}.{image_type}</td>
+<td>Fixed filenames, user-defined filenames, or another S3 prefix</td>
+<td>UUID-based filenames reduce the likelihood of object-name collisions when multiple images are uploaded. The queue-images/ prefix logically groups application images within the bucket.</td>
+</tr>
+<tr>
+<td>Rekognition Label Detection</td>
+<td>detect_labels with MaxLabels=10 and MinConfidence=75</td>
+<td>Other confidence thresholds and maximum-label settings, or alternative Rekognition operations</td>
+<td>The selected configuration limits the returned labels and filters detections below 75% confidence. This provides a balance between limiting less-confident detections and identifying people in the queue. Higher confidence thresholds may reduce false positives but can also exclude valid detections.</td>
+</tr>
+<tr>
+<td>Queue Size Estimation</td>
+<td>Count the instances associated with the Person label</td>
+<td>Use another object-detection approach or manually estimate the queue size</td>
+<td>Counting detected Person instances provides a quantitative estimate of the number of people visible in the uploaded image. It does not necessarily represent the actual number of people in the entire queue, particularly when individuals are obscured or outside the image frame.</td>
+</tr>
+<tr>
+<td>Foundation Model</td>
+<td>Amazon Nova Lite: amazon.nova-lite-v1:0</td>
+<td>Other foundation models available through Amazon Bedrock</td>
+<td>Nova Lite is used to generate the queue advisory from the detected people count and user-provided time constraints. Other models may offer different capabilities, response quality, latency, and inference costs.</td>
+</tr>
+<tr>
+<td>Model Inference Configuration</td>
+<td>maxTokens=250; temperature=0.3</td>
+<td>Higher or lower token limits and temperature values</td>
+<td>A 250-token limit constrains the generated response length, while a temperature of 0.3 encourages relatively consistent and less variable outputs. Higher temperatures generally allow more variation in generated responses.</td>
+</tr>
+<tr>
+<td>Prompt Instructions</td>
+<td>Generate a short, human-friendly advisory without calculations, reasoning steps, headings, bullets, or Markdown</td>
+<td>Less restrictive prompts or prompts requesting detailed explanations and structured outputs</td>
+<td>The selected prompt is designed to return a concise recommendation suitable for displaying in the application's frontend. More detailed prompts could provide additional explanations but may produce longer responses.</td>
+</tr>
+<tr>
+<td>Response Format</td>
+<td>JSON response containing the people count, time parameters, AI advisory, and S3 object path</td>
+<td>Plain-text response or another structured response format</td>
+<td>JSON provides a structured format that the frontend can parse and use to display individual results. Plain text would be simpler but less suitable for applications that need to display multiple response fields independently.</td>
+</tr>
+<tr>
+<td>Error Handling</td>
+<td>Return HTTP-style status codes: 400 for missing or unsupported inputs and 500 for unexpected exceptions</td>
+<td>Allow errors to propagate or implement more granular exception handling</td>
+<td>The selected approach provides basic error responses that the frontend can interpret. More granular exception handling could distinguish validation, permission, service availability, and model-invocation errors.</td>
+</tr>
+<tr>
+<td>CORS Response Header</td>
+<td>Access-Control-Allow-Origin: *</td>
+<td>Restrict the allowed origin to the deployed frontend domain</td>
+<td>Allowing all origins simplifies cross-origin requests during the lab implementation. Restricting the origin to the application's actual domain provides tighter browser-based access control and is generally preferable for production deployments.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d4401071">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Lambda Function</p>
+<pre><code>import json
+import base64
+import boto3
+import uuid
+
+s3 = boto3.client("s3")
+rekognition = boto3.client("rekognition")
+bedrock = boto3.client("bedrock-runtime")
+
+# CONFIG
+S3_BUCKET_NAME = "S3-BUCKET-NAME"
+
+
+def get_image_type(image_bytes):
+    """Identify JPG or PNG without using the removed imghdr module."""
+
+    # JPEG: FF D8 FF
+    if image_bytes.startswith(b"\xff\xd8\xff"):
+        return "jpeg"
+
+    # PNG: 89 50 4E 47 0D 0A 1A 0A
+    if image_bytes.startswith(b"\x89PNG\r\n\x1a\n"):
+        return "png"
+
+    return None
+
+
+def lambda_handler(event, context):
+    try:
+        # 1. READ REQUEST BODY
+        body = json.loads(event["body"]) if "body" in event else event
+
+        image_base64 = body.get("image_base64")
+        minutes_per_person = body.get("minutes_per_person")
+        available_time_minutes = body.get("available_time_minutes")
+
+        if (
+            not image_base64
+            or minutes_per_person is None
+            or available_time_minutes is None
+        ):
+            return response(400, {"error": "Missing required fields"})
+
+        minutes_per_person = int(minutes_per_person)
+        available_time_minutes = int(available_time_minutes)
+
+        # 2. DECODE &amp; VALIDATE IMAGE
+        image_bytes = base64.b64decode(image_base64)
+
+        image_type = get_image_type(image_bytes)
+
+        if image_type not in ["jpeg", "png"]:
+            return response(
+                400,
+                {"error": "Only JPG and PNG images are supported"}
+            )
+
+        # 3. UPLOAD IMAGE TO S3
+        image_key = f"queue-images/{uuid.uuid4()}.{image_type}"
+
+        s3.put_object(
+            Bucket=S3_BUCKET_NAME,
+            Key=image_key,
+            Body=image_bytes,
+            ContentType=f"image/{image_type}"
+        )
+
+        # 4. REKOGNITION – PEOPLE COUNT
+        rekognition_response = rekognition.detect_labels(
+            Image={"Bytes": image_bytes},
+            MaxLabels=10,
+            MinConfidence=75
+        )
+
+        people_count = 0
+
+        for label in rekognition_response["Labels"]:
+            if label["Name"] == "Person" and "Instances" in label:
+                people_count = len(label["Instances"])
+
+        # 5. BEDROCK PROMPT
+        prompt = f"""
+You are an intelligent queue advisory assistant.
+
+Context:
+
+A user is waiting in a real-world queue such as a temple, hospital, or government office.
+
+The goal is to help the user understand how much of the queue can realistically be handled within their available time.
+
+Facts:
+
+- People detected in the queue: {people_count}
+- Average service time per person: {minutes_per_person} minutes
+- User available time: {available_time_minutes} minutes
+
+Your task:
+
+Think carefully about the time constraints and the queue size.
+
+Estimate approximately how many people can be attended within the available time.
+
+Then provide a clear, practical advisory about what may happen to the remaining people.
+
+Rules:
+
+- Your advice must be logically consistent with the time constraints.
+- You may estimate or round numbers when needed.
+- Do not show calculations.
+- Do not explain your reasoning steps.
+- Do not use headings, bullet points, or markdown.
+- Keep the response short, clear, and human-friendly.
+
+Write only the advisory message.
+"""
+
+        bedrock_response = bedrock.invoke_model(
+            modelId="amazon.nova-lite-v1:0",
+            contentType="application/json",
+            accept="application/json",
+            body=json.dumps({
+                "messages": [
+                    {
+                        "role": "user",
+                        "content": [
+                            {
+                                "text": prompt
+                            }
+                        ]
+                    }
+                ],
+                "inferenceConfig": {
+                    "maxTokens": 250,
+                    "temperature": 0.3
+                }
+            })
+        )
+
+        result = json.loads(
+            bedrock_response["body"].read()
+        )
+
+        ai_analysis = (
+            result.get("output", {})
+            .get("message", {})
+            .get("content", [{}])[0]
+            .get("text", "")
+            .strip()
+        )
+
+        # 6. FINAL RESPONSE TO UI
+        return response(
+            200,
+            {
+                "people_detected": people_count,
+                "minutes_per_person": minutes_per_person,
+                "available_time_minutes": available_time_minutes,
+                "ai_decision": ai_analysis,
+                "image_s3_path": f"s3://{S3_BUCKET_NAME}/{image_key}"
+            }
+        )
+
+    except Exception as e:
+        print(f"ERROR: {str(e)}")
+
+        return response(
+            500,
+            {"error": str(e)}
+        )
+
+
+def response(status_code, body):
+    return {
+        "statusCode": status_code,
+        "headers": {
+            "Content-Type": "application/json",
+            "Access-Control-Allow-Origin": "*"
+        },
+        "body": json.dumps(body)
+    }
+
+</code></pre>
 </div>
 </div>
 </div>
@@ -7997,7 +8329,98 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="1.4.4.-Creating-an-API-Gateway-to-Trigger-the-Lambda-Function-">1.4.4. Creating an API Gateway to Trigger the Lambda Function <a class="anchor" id="1.4.4"></a><a class="anchor-link" href="#1.4.4.-Creating-an-API-Gateway-to-Trigger-the-Lambda-Function-">¶</a></h3>
+<h3 id="1.4.4.-Creating-an-API-Gateway-to-Trigger-the-Lambda-Function-">1.4.4. Creating an API Gateway to Trigger the Lambda Function <a class="anchor" id="1.4.4"></a><a class="anchor-link" href="#1.4.4.-Creating-an-API-Gateway-to-Trigger-the-Lambda-Function-">¶</a></h3><p>Create an Amazon API Gateway HTTP API to expose the Lambda function through an HTTP endpoint that the frontend application can invoke. Configure the API with a Lambda integration targeting queue-length-processing-function, define a POST route at /analyze-queue, and establish a deployment stage named prod.</p>
+<p>Configure Cross-Origin Resource Sharing (CORS) to allow the frontend application to submit requests using the required content type and HTTP method. After saving and deploying the API configuration, retrieve the generated API endpoint. The frontend application will use this endpoint to transmit queue images and the associated time parameters to the Lambda function for processing.</p>
+<table style="width: 90%;">
+<thead>
+<tr>
+<th style="width: 10%;">Configuration</th>
+<th style="width: 20%;">Selection</th>
+<th style="width: 20%;">Alternative</th>
+<th style="width: 40%;">Implication</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>API Type</td>
+<td>HTTP API</td>
+<td>REST API or WebSocket API</td>
+<td>HTTP APIs provide a lightweight and cost-effective way to expose HTTP endpoints and integrate with Lambda. REST APIs offer more extensive API management and customization capabilities, while WebSocket APIs support persistent, bidirectional communication.</td>
+</tr>
+<tr>
+<td>API Name</td>
+<td>Queue-Lab-API</td>
+<td>Any other descriptive API name</td>
+<td>A descriptive name simplifies identification and management within API Gateway. The name does not determine the API's endpoint or route behavior.</td>
+</tr>
+<tr>
+<td>Integration Type</td>
+<td>AWS Lambda</td>
+<td>Other supported integrations, such as HTTP endpoints or AWS services</td>
+<td>Lambda integration allows API Gateway to invoke the backend processing function directly. Other integrations are appropriate when the backend is hosted on an HTTP server or another AWS service.</td>
+</tr>
+<tr>
+<td>Integration Target</td>
+<td>queue-length-processing-function</td>
+<td>Another Lambda function or supported integration target</td>
+<td>Selecting the previously created Lambda function connects the API endpoint to the intended image-processing workflow. Selecting a different function would invoke a different backend implementation.</td>
+</tr>
+<tr>
+<td>HTTP Method</td>
+<td>POST</td>
+<td>GET, PUT, PATCH, or DELETE</td>
+<td>POST is appropriate for submitting image data and associated parameters in the request body. GET is generally intended for retrieving resources, while PUT, PATCH, and DELETE support other resource-management operations.</td>
+</tr>
+<tr>
+<td>Resource Path</td>
+<td>/analyze-queue</td>
+<td>Any other valid route path, such as /process-image</td>
+<td>A descriptive route identifies the operation exposed by the API. The frontend must use the same route when constructing its HTTP request.</td>
+</tr>
+<tr>
+<td>Deployment Stage</td>
+<td>prod</td>
+<td>Other stage names, such as dev, test, or $default</td>
+<td>The prod stage provides a named deployment endpoint for the application. Separate stages can support development, testing, and production environments with independently managed deployments and configurations.</td>
+</tr>
+<tr>
+<td>CORS – Allowed Origin</td>
+<td>*</td>
+<td>Specify the frontend application's domain</td>
+<td>Allowing all origins simplifies frontend integration during the lab. Restricting the allowed origin to the deployed application domain provides tighter browser-based access control and is preferable for production environments.</td>
+</tr>
+<tr>
+<td>CORS – Allowed Headers</td>
+<td>content-type</td>
+<td>Other headers, such as authorization or custom application headers</td>
+<td>Allowing content-type supports requests that specify the JSON content type. Additional headers must be allowed if the frontend later sends authentication tokens or other custom request headers.</td>
+</tr>
+<tr>
+<td>CORS – Allowed Methods</td>
+<td>POST</td>
+<td>Other HTTP methods, such as GET, PUT, PATCH, or DELETE</td>
+<td>Restricting the allowed methods to POST limits browser-based cross-origin requests to the operation required by the application. Additional methods should only be included when the API exposes corresponding operations.</td>
+</tr>
+<tr>
+<td>CORS – Exposed Headers</td>
+<td>Default</td>
+<td>Explicitly specify response headers accessible to frontend JavaScript</td>
+<td>The default configuration is sufficient for the current implementation because the frontend primarily consumes the JSON response body. Additional exposed headers may be necessary if the frontend needs to read custom response headers.</td>
+</tr>
+<tr>
+<td>CORS – Max Age</td>
+<td>3600 seconds</td>
+<td>A shorter or longer duration</td>
+<td>This determines how long browsers may cache the results of CORS preflight requests. A longer duration can reduce repeated preflight requests, while a shorter duration allows changes to CORS policies to take effect more quickly.</td>
+</tr>
+<tr>
+<td>API Deployment</td>
+<td>Deploy to the prod stage</td>
+<td>Deploy to another stage or manage deployments separately</td>
+<td>Deploying the configuration makes the API available through its stage endpoint. Subsequent configuration changes may require another deployment, depending on the API deployment settings.</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 </div>
@@ -8008,7 +8431,414 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="1.4.5.-Deploying-the-Web-Application-Using-AWS-Amplify-">1.4.5. Deploying the Web Application Using AWS Amplify <a class="anchor" id="1.4.5"></a><a class="anchor-link" href="#1.4.5.-Deploying-the-Web-Application-Using-AWS-Amplify-">¶</a></h3>
+<h3 id="1.4.5.-Deploying-the-Web-Application-Using-AWS-Amplify-">1.4.5. Deploying the Web Application Using AWS Amplify <a class="anchor" id="1.4.5"></a><a class="anchor-link" href="#1.4.5.-Deploying-the-Web-Application-Using-AWS-Amplify-">¶</a></h3><p>Deploy the queue-analysis frontend application using AWS Amplify Hosting through the manual deployment method, without connecting a Git repository. Create an Amplify application named Queue Lab, retain the default branch configuration, and upload the provided ZIP package containing the frontend's HTML, JavaScript, and CSS files.</p>
+<p>The frontend consists of three principal components: index.html defines the application's user interface, script.js implements the client-side interactions and API communication, and style.css controls the application's visual presentation. Once deployed, AWS Amplify hosts the static web application and provides a publicly accessible application URL.</p>
+<p>The application allows users to configure the API Gateway endpoint, upload a queue image, specify the average service time per person, and select their available waiting time. It then converts the uploaded image into Base64 format, packages the inputs into a JSON request, and submits them to the API Gateway endpoint through an HTTP POST request. The backend processing and AI-generated advisory are subsequently displayed in the frontend.</p>
+<table style="width: 90%;">
+<thead>
+<tr>
+<th style="width: 10%;">Configuration</th>
+<th style="width: 20%;">Selection</th>
+<th style="width: 20%;">Alternative</th>
+<th style="width: 40%;">Implication</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deployment Service</td>
+<td>AWS Amplify Hosting</td>
+<td>Other hosting services, such as Amazon S3 static website hosting or Amazon CloudFront-based hosting</td>
+<td>Amplify provides a managed frontend hosting workflow that simplifies deployment and application hosting. Other options offer different levels of infrastructure control and configuration flexibility.</td>
+</tr>
+<tr>
+<td>Deployment Method</td>
+<td>Deploy without Git provider</td>
+<td>Connect a Git repository, such as GitHub, GitLab, or Bitbucket</td>
+<td>Manual deployment allows the application files to be uploaded directly without configuring source-control integration. Git-based deployment supports automated builds and deployments whenever changes are pushed to the connected repository.</td>
+</tr>
+<tr>
+<td>Application Name</td>
+<td>Queue Lab</td>
+<td>Any other descriptive application name</td>
+<td>Provides an identifiable name for managing the application within the Amplify Console. The application name is distinct from the generated hosting URL.</td>
+</tr>
+<tr>
+<td>Branch Name</td>
+<td>Retain the default value</td>
+<td>Specify another branch name</td>
+<td>The branch identifies the deployment environment within the Amplify application. Retaining the default simplifies the manual deployment process, while separate branches can support different development and production environments.</td>
+</tr>
+<tr>
+<td>Deployment Method</td>
+<td>Drag and Drop</td>
+<td>Git-based deployment or other supported manual deployment workflows</td>
+<td>Drag and Drop allows the application package to be uploaded directly from the local environment. Git-based deployment provides source-control integration and automated redeployment, while manual deployment requires uploading a new package when application files change.</td>
+</tr>
+<tr>
+<td>Deployment Package Format</td>
+<td>ZIP archive containing index.html, script.js, and style.css</td>
+<td>Upload individual files or use a different supported archive structure</td>
+<td>A ZIP archive simplifies the transfer of multiple frontend files as a single deployment package. The required files must be organized correctly so that the application entry point and its referenced resources can be served by Amplify.</td>
+</tr>
+<tr>
+<td>Frontend Application Structure</td>
+<td>HTML, JavaScript, and CSS</td>
+<td>Frontend frameworks such as React, Angular, or Vue.js</td>
+<td>The selected implementation uses standard web technologies, avoiding the need for a frontend framework or a separate build process. Framework-based applications can provide more advanced component management and development workflows but introduce additional dependencies and build requirements.</td>
+</tr>
+<tr>
+<td>Backend API Configuration</td>
+<td>User enters the API Gateway endpoint through the frontend interface</td>
+<td>Hardcode the API endpoint in JavaScript or retrieve it from an application configuration mechanism</td>
+<td>The interactive endpoint field allows the backend API URL to be supplied after deployment without modifying the frontend source code. Hardcoding the endpoint simplifies the user experience but makes endpoint changes dependent on source-code updates and redeployment.</td>
+</tr>
+<tr>
+<td>Image Upload Format</td>
+<td>JPEG and PNG</td>
+<td>Other image formats, such as GIF, WebP, or TIFF</td>
+<td>The frontend file input restricts selectable images to JPEG and PNG, consistent with the formats supported by the Lambda image-validation logic. Supporting additional formats would require corresponding changes to backend validation and potentially the image-processing workflow.</td>
+</tr>
+<tr>
+<td>HTTP Communication</td>
+<td>JavaScript fetch() using POST and application/json</td>
+<td>Other communication methods, such as XMLHttpRequest or alternative API request formats</td>
+<td>The Fetch API provides a straightforward asynchronous mechanism for submitting JSON requests to API Gateway. The POST method carries the Base64 image and queue parameters in the request body.</td>
+</tr>
+<tr>
+<td>User Input Configuration</td>
+<td>Numeric input for average service time; predefined available-time options of 30, 60, 120, and 180 minutes</td>
+<td>Free-form text inputs or a different set of time options</td>
+<td>The numeric input captures the estimated service duration per person, while predefined waiting-time options constrain the available-time selection to practical intervals. Alternative input designs could provide greater flexibility but would require additional validation.</td>
+</tr>
+<tr>
+<td>Frontend Result Presentation</td>
+<td>Display detected people, available time, uploaded image preview, and AI-generated advisory</td>
+<td>Display additional backend metadata, detailed processing information, or graphical analytics</td>
+<td>The selected interface presents the primary outputs needed by the user without exposing unnecessary backend details. Additional fields could support more comprehensive analysis but would require corresponding frontend changes.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8631713a">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>index.html</p>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;AI Queue Analysis&lt;/title&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+
+    &lt;link rel="icon" href="https://pbs.twimg.com/profile_images/1615289734917689344/G5TDhGl2_400x400.jpg"&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+    &lt;script src="script.js" defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;div class="app"&gt;
+
+    &lt;!-- HEADER --&gt;
+    &lt;div class="header"&gt;
+        &lt;img src="https://pbs.twimg.com/profile_images/1615289734917689344/G5TDhGl2_400x400.jpg" class="logo"&gt;
+        &lt;h1&gt;AI Queue Analysis&lt;/h1&gt;
+        &lt;p class="subtitle"&gt;Upload a queue image and receive a smart advisory&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;!-- API CONNECT --&gt;
+    &lt;div class="card" id="page-api"&gt;
+        &lt;h2&gt;Connect Backend&lt;/h2&gt;
+        &lt;label&gt;Enter the API Gateway URL&lt;/label&gt;
+        &lt;input type="text" id="apiUrl" placeholder="https://xxxx.execute-api.us-east-1.amazonaws.com/prod/analyze-queue"&gt;
+        &lt;button onclick="saveApiUrl()"&gt;Continue&lt;/button&gt;
+    &lt;/div&gt;
+
+    &lt;!-- UPLOAD --&gt;
+    &lt;div class="card hidden" id="page-upload"&gt;
+        &lt;h2&gt;Queue Image Analysis&lt;/h2&gt;
+
+        &lt;label&gt;Upload Queue Image (JPG / PNG)&lt;/label&gt;
+        &lt;input type="file" id="imageFile" accept="image/png, image/jpeg"&gt;
+
+        &lt;label&gt;Average Service Time per Person (minutes)&lt;/label&gt;
+        &lt;input type="number" id="minutesPerPerson" placeholder="e.g. 5"&gt;
+
+        &lt;label&gt;Your Available Time (minutes)&lt;/label&gt;
+        &lt;select id="availableTime"&gt;
+            &lt;option value="30"&gt;30 Minutes&lt;/option&gt;
+            &lt;option value="60"&gt;1 Hour&lt;/option&gt;
+            &lt;option value="120"&gt;2 Hours&lt;/option&gt;
+            &lt;option value="180"&gt;3 Hours&lt;/option&gt;
+        &lt;/select&gt;
+
+        &lt;button onclick="analyzeQueue()"&gt;Analyze Queue&lt;/button&gt;
+    &lt;/div&gt;
+
+    &lt;!-- RESULT --&gt;
+    &lt;div class="card hidden" id="result"&gt;
+        &lt;h2&gt;Queue Analysis Result&lt;/h2&gt;
+
+        &lt;img id="previewImage" class="preview"&gt;
+
+        &lt;p&gt;&lt;strong&gt;People Detected:&lt;/strong&gt; &lt;span id="peopleDetected"&gt;--&lt;/span&gt;&lt;/p&gt;
+        &lt;p&gt;&lt;strong&gt;Available Time:&lt;/strong&gt; &lt;span id="availableTimeText"&gt;--&lt;/span&gt; minutes&lt;/p&gt;
+
+        &lt;div class="instruction-box"&gt;
+            &lt;strong&gt;Instruction&lt;/strong&gt;
+            &lt;p id="aiDecision"&gt;--&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;footer&gt;
+    © 2026 | AI Queue Advisory System using Amazon Rekognition &amp; Amazon Bedrock
+&lt;/footer&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+
+</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=97df2df9">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>script.js</p>
+<pre><code>
+let apiEndpoint = "";
+
+/* ===============================
+   SAVE API GATEWAY URL
+================================ */
+function saveApiUrl() {
+    const url = document.getElementById("apiUrl").value.trim();
+
+    if (!url) {
+        alert("Please enter the API Gateway URL");
+        return;
+    }
+
+    apiEndpoint = url;
+
+    // Move to upload page
+    document.getElementById("page-api").classList.add("hidden");
+    document.getElementById("page-upload").classList.remove("hidden");
+}
+
+/* ===============================
+   ANALYZE QUEUE
+================================ */
+function analyzeQueue() {
+    const fileInput = document.getElementById("imageFile");
+    const minutesPerPerson = document.getElementById("minutesPerPerson").value;
+    const availableTime = document.getElementById("availableTime").value;
+
+    if (fileInput.files.length === 0) {
+        alert("Please upload a queue image");
+        return;
+    }
+
+    if (!minutesPerPerson || minutesPerPerson &lt;= 0) {
+        alert("Please enter a valid average service time per person");
+        return;
+    }
+
+    const file = fileInput.files[0];
+    const reader = new FileReader();
+
+    reader.onload = function () {
+        const base64Image = reader.result.split(",")[1];
+
+        // Show uploaded image preview
+        document.getElementById("previewImage").src = reader.result;
+
+        const payload = {
+            image_base64: base64Image,
+            minutes_per_person: minutesPerPerson,
+            available_time_minutes: availableTime
+        };
+
+        fetch(apiEndpoint, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload)
+        })
+        .then(response =&gt; response.text())
+        .then(text =&gt; {
+            if (!text) {
+                throw new Error("Empty response from backend");
+            }
+
+            let data = JSON.parse(text);
+
+            // Normalize API Gateway / Lambda responses
+            if (data.body) {
+                data = typeof data.body === "string"
+                    ? JSON.parse(data.body)
+                    : data.body;
+            }
+
+            if (data.error) {
+                throw new Error(data.error);
+            }
+
+            // Display result
+            document.getElementById("result").classList.remove("hidden");
+
+            document.getElementById("peopleDetected").innerText =
+                data.people_detected ?? "N/A";
+
+            document.getElementById("availableTimeText").innerText =
+                data.available_time_minutes ?? "N/A";
+
+            document.getElementById("aiDecision").innerText =
+                data.ai_decision || "No instruction generated.";
+        })
+        .catch(error =&gt; {
+            console.error("Queue analysis failed:", error);
+            alert("Error analyzing queue. Please check the API and try again.");
+        });
+    };
+
+    reader.readAsDataURL(file);
+}
+
+</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f8d3ab1e">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>style.css</p>
+<pre><code>
+* {
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #c65a1e, #fff1e6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.app {
+    width: 100%;
+    max-width: 720px;
+    padding: 20px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.logo {
+    width: 70px;
+    margin-bottom: 10px;
+}
+
+h1 {
+    margin: 5px 0;
+    color: #4a2a13;
+}
+
+.subtitle {
+    color: #5c3b25;
+    font-size: 15px;
+}
+
+.card {
+    background: #fff8f1;
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+h2 {
+    margin-top: 0;
+    color: #b4531a;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: 600;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border-radius: 8px;
+    border: 1px solid #d6b09c;
+}
+
+button {
+    margin-top: 20px;
+    width: 100%;
+    background: #b4531a;
+    color: white;
+    border: none;
+    padding: 12px;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #993f10;
+}
+
+.preview {
+    width: 100%;
+    border-radius: 10px;
+    margin: 15px 0;
+}
+
+.instruction-box {
+    background: #fff1e6;
+    border-left: 5px solid #b4531a;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.hidden {
+    display: none;
+}
+
+footer {
+    margin-top: auto;
+    padding: 15px;
+    text-align: center;
+    font-size: 13px;
+    color: #4a2a13;
+}
+
+</code></pre>
 </div>
 </div>
 </div>
@@ -8019,7 +8849,74 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="1.4.6.-Testing-AI-Queue-Analysis-and-Instructions-">1.4.6. Testing AI Queue Analysis and Instructions <a class="anchor" id="1.4.6"></a><a class="anchor-link" href="#1.4.6.-Testing-AI-Queue-Analysis-and-Instructions-">¶</a></h3>
+<h3 id="1.4.6.-Testing-AI-Queue-Analysis-and-Instructions-">1.4.6. Testing AI Queue Analysis and Instructions <a class="anchor" id="1.4.6"></a><a class="anchor-link" href="#1.4.6.-Testing-AI-Queue-Analysis-and-Instructions-">¶</a></h3><p>Test the deployed web application by connecting its frontend to the Amazon API Gateway endpoint created in General Step 4. Upload the provided queue images and specify the average service time per person and the available waiting time. Submit the inputs to initiate the AI queue-analysis workflow.</p>
+<p>The frontend sends the image and time parameters through an HTTP POST request to API Gateway, which invokes the AWS Lambda function. Lambda processes the image using Amazon Rekognition to estimate the number of people in the queue, then invokes Amazon Bedrock with the detected count and time constraints to generate a contextual queue advisory. The application subsequently displays the analysis results through its frontend interface.</p>
+<table style="width: 90%;">
+<thead>
+<tr>
+<th style="width: 10%;">Configuration</th>
+<th style="width: 20%;">Selection</th>
+<th style="width: 20%;">Alternative</th>
+<th style="width: 40%;">Implication</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frontend Access</td>
+<td>Open the deployed application URL through AWS Amplify</td>
+<td>Access the application through a locally hosted development environment or another hosting platform</td>
+<td>The Amplify deployment provides a publicly accessible application endpoint without requiring a locally running web server. Local hosting is useful during development but requires a separate deployment or hosting configuration.</td>
+</tr>
+<tr>
+<td>API Gateway Endpoint</td>
+<td>Use the deployed API endpoint from General Step 4, including the prod stage and /analyze-queue route</td>
+<td>Use another API stage or endpoint</td>
+<td>The selected endpoint directs frontend requests to the intended deployed API route and Lambda integration. Using an incorrect endpoint or stage may result in failed requests or invocation of a different backend environment.</td>
+</tr>
+<tr>
+<td>Image Input</td>
+<td>Upload the provided queue images (queue image-1 and queue image-2)</td>
+<td>Upload other supported JPEG or PNG images</td>
+<td>The provided images establish consistent test inputs for evaluating the application. Other JPEG and PNG images can be used to examine the application's behavior under different queue sizes and visual conditions.</td>
+</tr>
+<tr>
+<td>Image Format</td>
+<td>JPEG or PNG</td>
+<td>Other image formats, such as GIF, BMP, or TIFF</td>
+<td>The frontend file input and Lambda validation support JPEG and PNG images. Other formats are not supported by the implemented validation logic and should be rejected.</td>
+</tr>
+<tr>
+<td>Average Service Time per Person</td>
+<td>User-defined positive numeric value, expressed in minutes</td>
+<td>Other service-time assumptions based on the actual service environment</td>
+<td>This parameter represents the assumed average processing time for each person. A lower value implies faster service throughput, while a higher value implies fewer people can be attended within the available time.</td>
+</tr>
+<tr>
+<td>Available Waiting Time</td>
+<td>Select one of the predefined options: 30, 60, 120, or 180 minutes</td>
+<td>Other time intervals or a user-defined numeric value</td>
+<td>The predefined options simplify user input and provide consistent test scenarios. A configurable numeric input would offer greater flexibility for users with different time constraints.</td>
+</tr>
+<tr>
+<td>Request Method</td>
+<td>HTTP POST</td>
+<td>Other HTTP methods, such as GET or PUT</td>
+<td>POST transmits the image and associated parameters in the request body. This is appropriate for submitting data for processing rather than retrieving an existing resource.</td>
+</tr>
+<tr>
+<td>Request Content Type</td>
+<td>application/json</td>
+<td>Other content types, such as multipart/form-data</td>
+<td>JSON provides a structured representation of the Base64-encoded image and time parameters. Multipart form data is another common approach for uploading binary files, but would require corresponding changes to the frontend and backend implementations.</td>
+</tr>
+<tr>
+<td>Backend Processing</td>
+<td>API Gateway invokes the Lambda function, which coordinates Rekognition and Bedrock inference</td>
+<td>Direct frontend-to-service integration or a different backend architecture</td>
+<td>The selected architecture centralizes backend processing in Lambda and avoids exposing direct AWS service interactions to the frontend. It also allows the application to combine computer vision results with generative AI inference before returning a response.</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 </div>
@@ -8030,7 +8927,55 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="1.4.7.-Verifying-Image-Storage-in-S3-">1.4.7. Verifying Image Storage in S3 <a class="anchor" id="1.4.7"></a><a class="anchor-link" href="#1.4.7.-Verifying-Image-Storage-in-S3-">¶</a></h3>
+<h3 id="1.4.7.-Verifying-Image-Storage-in-S3-">1.4.7. Verifying Image Storage in S3 <a class="anchor" id="1.4.7"></a><a class="anchor-link" href="#1.4.7.-Verifying-Image-Storage-in-S3-">¶</a></h3><p>Verify that the image uploaded through the web application was successfully stored in the designated Amazon S3 bucket. By inspecting the queue-images/ folder, confirm that the Lambda function completed the image-upload operation and persisted the image as an S3 object. This also validates the storage component of the application's backend processing workflow.</p>
+<table style="width: 90%;">
+<thead>
+<tr>
+<th style="width: 10%;">Configuration</th>
+<th style="width: 20%;">Selection</th>
+<th style="width: 20%;">Alternative</th>
+<th style="width: 40%;">Implication</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Storage Service</td>
+<td>Amazon S3</td>
+<td>Amazon EFS, Amazon FSx, or database-based object storage</td>
+<td>S3 provides scalable, durable object storage suitable for uploaded images. EFS and FSx are file-system solutions, while databases are generally less suitable for storing large image files.</td>
+</tr>
+<tr>
+<td>S3 Bucket</td>
+<td>Previously created project-specific bucket</td>
+<td>Reuse an existing bucket or create separate buckets for different environments or data categories</td>
+<td>A dedicated bucket provides logical separation for project data. Reusing an existing bucket reduces resource duplication but may require additional access-control and organization measures.</td>
+</tr>
+<tr>
+<td>Object Storage Prefix</td>
+<td>queue-images/</td>
+<td>Store objects at the bucket root or organize them under alternative prefixes, such as uploads/ or processed-images/</td>
+<td>A prefix organizes related objects within the bucket. It is not a separate storage resource; it provides logical grouping and simplifies object identification and lifecycle management.</td>
+</tr>
+<tr>
+<td>Image Verification Method</td>
+<td>Manually inspect the S3 bucket through the AWS Management Console</td>
+<td>Use AWS CLI, SDK-based scripts, or automated monitoring</td>
+<td>Console inspection is straightforward for manual testing. CLI and SDK approaches are more suitable for repeatable verification and automated workflows.</td>
+</tr>
+<tr>
+<td>Expected Stored Object</td>
+<td>Uploaded image</td>
+<td>Other supported image files, such as JPEG or PNG queue images</td>
+<td>Verifying the uploaded object confirms that the application can persist the image supplied by the frontend. The same storage mechanism supports other image inputs accepted by the application.</td>
+</tr>
+<tr>
+<td>Storage Access</td>
+<td>Lambda execution role accesses the S3 bucket</td>
+<td>Presigned URLs, cross-account access, or other IAM-authorized access mechanisms</td>
+<td>IAM-based access allows the Lambda function to upload objects without embedding credentials in the application code. Access should be restricted to the required bucket and operations.</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 </div>
